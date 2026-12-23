@@ -1,10 +1,22 @@
 import { createClient } from '@supabase/supabase-js';
 const db=createClient('https://kholbrxokuzjtcksqqle.supabase.co','sb_publishable__nVvRswk6_1cFZ3zOMDfkQ_3yy712ua');
 const messages=document.getElementById('chatMessages'),form=document.getElementById('chatForm'),input=document.getElementById('messageInput');
-const {data:{session},error}=await db.auth.getSession();
-if(error||!session){location.replace('./login.html');}
-else{document.getElementById('userEmail').textContent=session.user.email||'حسابك';}
-document.getElementById('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();location.replace('./login.html');});
+
+db.auth.getSession().then(({data,error})=>{
+  const session=data?.session;
+  if(error||!session){
+    location.replace('./login.html');
+    return;
+  }
+  document.getElementById('userEmail').textContent=session.user.email||'حسابك';
+}).catch(()=>{
+  location.replace('./login.html');
+});
+
+document.getElementById('logoutBtn').addEventListener('click',async()=>{
+  await db.auth.signOut();
+  location.replace('./login.html');
+});
 function addMessage(text,who){document.getElementById('welcome')?.remove();const row=document.createElement('div');row.className='message '+who;const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=who==='user'?'أنت':'TD';const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;row.append(avatar,bubble);messages.append(row);messages.scrollTop=messages.scrollHeight;}
 function choosePrompt(text){input.value=text;input.focus();}
 document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>choosePrompt(b.dataset.prompt)));
