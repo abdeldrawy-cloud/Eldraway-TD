@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b35">
+<link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./chat.css">
+<title>المساعد الدراسي | eldraway TD</title>
+</head>
+<body class="chat-page">
+<header class="chat-topbar">
+<a class="brand" href="./chat.html"><b>TD</b><span>eldraway <i>TD</i><small>شريكك التعليمي الذكي</small></span></a>
+<div class="chat-top-actions"><span id="userEmail" class="chat-user"></span><button id="logoutBtn" class="btn outline" type="button">تسجيل الخروج</button></div>
+</header>
+<div class="chat-layout">
+<aside class="chat-sidebar">
+<button id="newChatBtn" class="btn gold new-chat" type="button">＋ محادثة جديدة</button>
+<div class="sidebar-label">أدوات الدراسة</div>
+<button class="tool-link" data-prompt="ساعدني في شرح درس من منهجي خطوة بخطوة">📘 شرح درس</button>
+<button class="tool-link" data-prompt="أنشئ لي امتحانًا تدريبيًا من الدرس الذي سأحدده">📝 إنشاء امتحان</button>
+<button class="tool-link" data-prompt="أريد إعداد مذكرة مراجعة منظمة لدرس من المنهج">📚 إنشاء مذكرة</button>
+<div class="sidebar-note">المساعد مخصص للمناهج المصرية والأزهرية.</div>
+</aside>
+<main class="chat-main">
+<div id="chatMessages" class="chat-messages" aria-live="polite">
+<div class="welcome" id="welcome">
+<div class="welcome-logo">TD</div>
+<h1>أهلًا بك في eldraway TD</h1>
+<p>مساعدك الدراسي للمناهج المصرية والأزهرية.</p>
+<div class="suggestions">
+<button data-prompt="اشرح لي درسًا بطريقة مبسطة">اشرح لي درسًا</button>
+<button data-prompt="جهز لي امتحانًا تدريبيًا">جهز امتحانًا</button>
+<button data-prompt="ساعدني أعمل مذكرة مراجعة">أنشئ مذكرة مراجعة</button>
+</div>
+</div>
+</div>
+<form id="chatForm" class="composer">
+<textarea id="messageInput" rows="1" placeholder="اكتب سؤالك عن المنهج..." aria-label="اكتب رسالتك"></textarea>
+<button id="sendBtn" type="submit" aria-label="إرسال">➤</button>
+</form>
+<p class="chat-disclaimer">قد تحتاج الإجابات إلى ربط محرك الذكاء الاصطناعي ومصادر المناهج للتحقق منها.</p>
+</main>
+</div>
+<script type="module" src="./chat.js"></script>
+</body></html>
