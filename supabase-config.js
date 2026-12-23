@@ -1,0 +1,1 @@
+window.ELDRAWAY_SUPABASE = { url: "https://kholbrxokuzjtcksqqle.supabase.co", publishableKey: "sb_publishable__nVvRswk6_1cFZ3zOMDfkQ_3yy712ua" };
